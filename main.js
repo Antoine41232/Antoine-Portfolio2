@@ -3,11 +3,13 @@
   const root = document.documentElement;
   document.body.classList.add("js");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let presenting = false;
+  try { presenting = localStorage.getItem("asm-presentation") === "true"; } catch {}
 
   /* ---------- préloader : retrait une fois le rideau levé ---------- */
   const loader = document.getElementById("loader");
   if (loader) {
-    if (reduce) loader.hidden = true;
+    if (reduce || presenting) loader.hidden = true;
     else setTimeout(() => { loader.hidden = true; }, 2400);
   }
 
@@ -26,16 +28,22 @@
 
   /* ---------- curseur sur mesure ---------- */
   const fine = matchMedia("(pointer: fine)").matches;
+  let cursorParts = [];
   if (fine && !reduce) {
     const dot = document.createElement("div");
     const ring = document.createElement("div");
     dot.className = "cur-dot"; ring.className = "cur-ring";
     document.body.append(dot, ring);
+    cursorParts = [dot, ring];
     document.body.classList.add("has-cur");
     let mx = innerWidth / 2, my = innerHeight / 2, rx = mx, ry = my;
     addEventListener("mousemove", (e) => {
       mx = e.clientX; my = e.clientY;
       dot.style.transform = `translate(${mx}px,${my}px) translate(-50%,-50%)`;
+    }, { passive: true });
+    document.addEventListener("mouseover", (e) => {
+      const nativeCursor = e.target.closest('input, textarea, select, [contenteditable="true"]');
+      document.body.classList.toggle("cur-native", Boolean(nativeCursor));
     }, { passive: true });
     (function loop() {
       rx += (mx - rx) * 0.16; ry += (my - ry) * 0.16;
@@ -46,6 +54,47 @@
       el.addEventListener("mouseenter", () => ring.classList.add("big"));
       el.addEventListener("mouseleave", () => ring.classList.remove("big"));
     });
+  }
+
+  /* ---------- mode soutenance : preuves directes, sans animations parasites ---------- */
+  const presentationToggle = document.getElementById("presentationToggle");
+  const presentationBar = document.getElementById("presentationBar");
+  const syncPresentation = (on, persist = true) => {
+    presenting = on;
+    document.body.classList.toggle("presentation-mode", on);
+    if (loader && on) loader.hidden = true;
+    if (presentationBar) presentationBar.hidden = !on;
+    if (presentationToggle) {
+      presentationToggle.setAttribute("aria-pressed", String(on));
+      presentationToggle.setAttribute("aria-label", on ? "quitter le mode soutenance" : "activer le mode soutenance");
+    }
+    cursorParts.forEach((el) => { el.hidden = on; });
+    document.body.classList.toggle("has-cur", Boolean(cursorParts.length && !on));
+    if (on) {
+      document.body.classList.remove("nav-open", "cur-native");
+      const navBtn = document.getElementById("navToggle");
+      if (navBtn) {
+        navBtn.setAttribute("aria-expanded", "false");
+        navBtn.setAttribute("aria-label", "ouvrir le menu");
+      }
+      document.querySelectorAll(".rv").forEach((el) => el.classList.add("in"));
+    }
+    if (persist) {
+      try { localStorage.setItem("asm-presentation", String(on)); } catch {}
+    }
+  };
+  if (presentationToggle && presentationBar) {
+    presentationToggle.addEventListener("click", () => syncPresentation(!presenting));
+    presentationBar.querySelector("[data-presentation-exit]").addEventListener("click", () => {
+      syncPresentation(false);
+      presentationToggle.focus();
+    });
+    addEventListener("keydown", (e) => {
+      if (!e.altKey || e.key.toLowerCase() !== "p" || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+      e.preventDefault();
+      syncPresentation(!presenting);
+    });
+    syncPresentation(presenting, false);
   }
 
   /* ---------- l'œil (signature) ---------- */
@@ -75,6 +124,11 @@
       /* clignement discret */
       const gEl = eye.querySelector("#eyeG");
       const blink = () => {
+        if (presenting) {
+          gEl.style.transform = "scaleY(1)";
+          setTimeout(blink, 2000);
+          return;
+        }
         gEl.style.transform = "scaleY(.08)";
         setTimeout(() => { gEl.style.transform = "scaleY(1)"; }, 130);
         setTimeout(blink, 3800 + Math.random() * 3200);
@@ -106,6 +160,181 @@
     es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
   }, { threshold: 0.14, rootMargin: "0px 0px -6% 0px" });
   document.querySelectorAll(".rv").forEach((el) => io.observe(el));
+
+  /* ---------- visite guidée de l'infrastructure ---------- */
+  const infraGuide = document.getElementById("infrastructure");
+  if (infraGuide) {
+    const tablist = infraGuide.querySelector(".infra-step-list");
+    const tabs = [...infraGuide.querySelectorAll("[data-infra-step]")];
+    const panels = [...infraGuide.querySelectorAll(".infra-panel")];
+    const highlight = document.getElementById("infraHighlight");
+    const previous = document.getElementById("infraPrev");
+    const next = document.getElementById("infraNext");
+    const progress = document.getElementById("infraProgress");
+    const route = document.getElementById("infraRoute");
+    const routeLine = document.getElementById("infraRouteLine");
+    const routeNode = document.getElementById("infraRouteNode");
+    const flowPath = document.getElementById("flowPath");
+    const flowMeta = document.getElementById("flowMeta");
+    const flowTitle = document.getElementById("flowTitle");
+    const flowText = document.getElementById("flowText");
+    const flowCommand = document.getElementById("flowCommand");
+    const flowLinks = document.getElementById("flowLinks");
+    const flowPrev = document.getElementById("flowPrev");
+    const flowNext = document.getElementById("flowNext");
+    const flowStepStatus = document.getElementById("flowStepStatus");
+    let current = 0;
+    let flowName = "mail";
+    let flowStep = 0;
+
+    const paths = {
+      client: [[62.7, 77], [56.8, 44], [60.6, 22], [56.8, 44], [28.8, 75], [4.5, 87]],
+      guest: [[77.2, 77], [56.8, 44], [60.6, 22], [56.8, 44], [4.5, 87]],
+      internet: [[77.2, 77], [56.8, 44], [60.6, 22], [60.6, 4]]
+    };
+    const flows = {
+      mail: {
+        path: paths.client,
+        steps: [
+          { node: 0, layer: "couche 3 · adressage IP", title: "vérifier le poste avant le réseau", text: "je contrôle le bail dans la plage 192.168.46.100 à 192.168.46.200, puis la passerelle et le DNS distribués par DHCP, une erreur ici rend inutile le test de la messagerie", command: "ipconfig /all", doc: "assets/pdf/dossier-e6.pdf", page: 17, docLabel: "E6 · DHCP, page 17", docTitle: "Dossier E6 — adressage DHCP à la page 17" },
+          { node: 1, layer: "couche 2 · commutation", title: "suivre le VLAN jusqu'au trunk", text: "le port P3 rattache le poste au VLAN 46 et le trunk P8 transporte ce VLAN vers pfSense, je vérifie ces deux affectations avant de chercher une panne applicative", command: "Port to VLAN : P3 untagged en VLAN 46 · P8 trunk", doc: "assets/pdf/switch-cisco.pdf", page: 10, docLabel: "Cisco · ports, page 10", docTitle: "Procédure Cisco — affectation du port P3 à la page 10" },
+          { node: 2, layer: "couches 3 et 4 · routage et TCP", title: "contrôler le passage par pfSense", text: "le tableau de filtrage autorise les collaborateurs à joindre les services du VLAN 26, je teste le nom et le port HTTPS pour vérifier à la fois la résolution et la joignabilité", command: "Test-NetConnection SRV-AD1EX -Port 443", doc: "assets/pdf/dossier-e6.pdf", page: 16, docLabel: "E6 · filtrage, page 16", docTitle: "Dossier E6 — règles de filtrage à la page 16" },
+          { node: 5, layer: "couche 7 · messagerie", title: "vérifier le service rendu", text: "le test montre l'envoi depuis la boîte d'un collaborateur puis sa réception dans celle d'Antoine, c'est ce résultat qui valide le flux complet", command: "ouvrir OWA · envoyer un mail à un second collaborateur", doc: "assets/pdf/dossier-e6.pdf", page: 36, docLabel: "E6 · test Exchange, page 36", docTitle: "Dossier E6 — test de messagerie à la page 36" }
+        ]
+      },
+      guest: {
+        path: paths.guest,
+        steps: [
+          { node: 0, layer: "couche 3 · réseau invité", title: "vérifier le bail du client", text: "le client doit obtenir une adresse entre 192.168.56.100 et 192.168.56.200 avec la passerelle 192.168.56.254, cette plage appartient au Wi-Fi invité et non au réseau des collaborateurs", command: "ipconfig /all", doc: "assets/pdf/vm-unify.pdf", page: 8, docLabel: "UniFi · DHCP, page 8", docTitle: "Procédure UniFi — DHCP du VLAN 56 à la page 8" },
+          { node: 1, layer: "couche 2 · accès Wi-Fi", title: "contrôler l'arrivée sur le commutateur", text: "la borne est raccordée au port P4 en VLAN 56, le contrôleur reste sur le VLAN 26, cette séparation explique pourquoi une règle spécifique est nécessaire pour son adoption", command: "Port to VLAN : P4 untagged en VLAN 56", doc: "assets/pdf/switch-cisco.pdf", page: 11, docLabel: "Cisco · VLAN 56, page 11", docTitle: "Procédure Cisco — affectation du port P4 à la page 11" },
+          { node: 2, layer: "couches 3 et 4 · filtrage", title: "prouver le blocage vers l'interne", text: "la règle du VLAN 56 refuse les réseaux privés et enregistre les tentatives dans les journaux du pare-feu, l'échec du ping vers 192.168.26.1 devient donc ici le résultat attendu", command: "ping 192.168.26.1 · résultat attendu : bloqué et journalisé", doc: "assets/pdf/dossier-e6.pdf", page: 16, docLabel: "E6 · filtrage invité, page 16", docTitle: "Dossier E6 — blocage du VLAN 56 à la page 16" },
+          { node: 3, path: paths.internet, layer: "couches 3 et 4 · accès web", title: "vérifier que l’accès Internet reste disponible", text: "le blocage des réseaux privés ne doit pas supprimer la navigation invitée, les règles prévues autorisent les ports 80 et 443 vers Internet, je contrôle séparément ce second résultat", command: "Test-NetConnection 1.1.1.1 -Port 443", doc: "assets/pdf/dossier-e6.pdf", page: 16, docLabel: "E6 · règles invités, page 16", docTitle: "Dossier E6 — autorisations Internet du VLAN 56 à la page 16" }
+        ]
+      },
+      dns: {
+        path: paths.client,
+        steps: [
+          { node: 0, layer: "couche 3 · configuration du client", title: "relever le DNS réellement utilisé", text: "je vérifie que le poste interroge bien 192.168.26.1, une ancienne adresse ou une configuration manuelle peut suffire à expliquer la panne sans toucher au serveur", command: "ipconfig /all", doc: "assets/pdf/dossier-e6.pdf", page: 17, docLabel: "E6 · DHCP et DNS, page 17", docTitle: "Dossier E6 — distribution des adresses à la page 17" },
+          { node: 5, layer: "couche 3 · joignabilité", title: "tester l'adresse sans utiliser de nom", text: "si l'adresse répond, le réseau et le routage fonctionnent et je concentre le diagnostic sur le DNS, si elle échoue je reprends d'abord le VLAN, la passerelle et le filtrage", command: "ping 192.168.26.1", doc: "assets/pdf/vm-ad1.pdf", page: 8, docLabel: "AD1 · adressage, page 8", docTitle: "Procédure AD1 — configuration IP à la page 8" },
+          { node: 5, layer: "couche 7 · service DNS", title: "interroger directement le serveur", text: "cette requête force l'adresse du serveur DNS, une absence de réponse m'oriente vers le service ou la machine AD1, une réponse correcte prouve que la zone peut résoudre le domaine", command: "nslookup immosud.local 192.168.26.1", doc: "assets/pdf/vm-ad1.pdf", page: 17, docLabel: "AD1 · zone DNS, page 17", docTitle: "Procédure AD1 — zone DNS à la page 17" },
+          { node: 0, layer: "couche 7 · diagnostic croisé", title: "comparer avec la configuration normale", text: "si cette requête échoue alors que l'interrogation directe répond, je corrige l'adresse DNS du client, si les deux échouent je poursuis sur AD1 sans accuser le poste par habitude", command: "nslookup SRV-AD1EX", doc: "assets/pdf/vm-ad1.pdf", page: 17, docLabel: "AD1 · DNS, page 17", docTitle: "Procédure AD1 — vérification du DNS à la page 17" }
+        ]
+      }
+    };
+
+    const renderFlow = () => {
+      if (!flowPath || !flows[flowName]) return;
+      const flow = flows[flowName];
+      flowStep = Math.max(0, Math.min(flow.steps.length - 1, flowStep));
+      const step = flow.steps[flowStep];
+      const activePath = step.path || flow.path;
+      routeLine.setAttribute("points", activePath.map((point) => point.join(",")).join(" "));
+      const point = activePath[step.node];
+      routeNode.style.left = point[0] + "%";
+      routeNode.style.top = point[1] + "%";
+      flowPath.innerHTML = "";
+      flow.steps.forEach((item, index) => {
+        const li = document.createElement("li");
+        li.className = index === flowStep ? "on" : "";
+        if (index === flowStep) li.setAttribute("aria-current", "step");
+        const number = document.createElement("span");
+        number.textContent = String(index + 1).padStart(2, "0");
+        li.appendChild(number);
+        li.appendChild(document.createTextNode(item.title));
+        flowPath.appendChild(li);
+      });
+      flowMeta.textContent = "étape " + String(flowStep + 1).padStart(2, "0") + " · " + step.layer;
+      flowTitle.textContent = step.title;
+      flowText.textContent = step.text;
+      flowCommand.textContent = step.command;
+      flowLinks.innerHTML = "";
+      const docButton = document.createElement("button");
+      docButton.type = "button";
+      docButton.className = "btn sm pri";
+      docButton.setAttribute("data-doc", step.doc);
+      docButton.setAttribute("data-kind", "pdf");
+      docButton.setAttribute("data-page", String(step.page));
+      docButton.setAttribute("data-title", step.docTitle);
+      docButton.textContent = step.docLabel;
+      flowLinks.appendChild(docButton);
+      flowPrev.disabled = flowStep === 0;
+      flowNext.disabled = flowStep === flow.steps.length - 1;
+      flowStepStatus.textContent = String(flowStep + 1).padStart(2, "0") + " / " + String(flow.steps.length).padStart(2, "0");
+      infraGuide.querySelectorAll("[data-flow]").forEach((button) => {
+        button.setAttribute("aria-pressed", String(button.getAttribute("data-flow") === flowName));
+      });
+    };
+
+    const revealTab = (tab) => {
+      if (tablist.scrollWidth <= tablist.clientWidth) return;
+      const tabRect = tab.getBoundingClientRect();
+      const listRect = tablist.getBoundingClientRect();
+      let offset = 0;
+      if (tabRect.left < listRect.left) offset = tabRect.left - listRect.left - 8;
+      else if (tabRect.right > listRect.right) offset = tabRect.right - listRect.right + 8;
+      if (offset) tablist.scrollBy({ left: offset, behavior: reduce ? "auto" : "smooth" });
+    };
+
+    const selectStep = (requested, moveFocus) => {
+      current = Math.max(0, Math.min(tabs.length - 1, Number(requested) || 0));
+      tabs.forEach((tab, index) => {
+        const on = index === current;
+        tab.setAttribute("aria-selected", String(on));
+        tab.tabIndex = on ? 0 : -1;
+      });
+      panels.forEach((panel, index) => { panel.hidden = index !== current; });
+      const focus = tabs[current].getAttribute("data-focus");
+      highlight.hidden = !focus;
+      if (focus) {
+        const [x, y, width, height] = focus.split(",").map(Number);
+        highlight.style.left = x + "%";
+        highlight.style.top = y + "%";
+        highlight.style.width = width + "%";
+        highlight.style.height = height + "%";
+      }
+      const routeOn = current === tabs.length - 1 && route && routeNode;
+      if (route) route.hidden = !routeOn;
+      if (routeNode) routeNode.hidden = !routeOn;
+      if (routeOn) renderFlow();
+      previous.disabled = current === 0;
+      next.disabled = current === tabs.length - 1;
+      progress.textContent = String(current + 1).padStart(2, "0") + " / " + String(tabs.length).padStart(2, "0");
+      revealTab(tabs[current]);
+      if (moveFocus) tabs[current].focus({ preventScroll: true });
+    };
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => selectStep(index, false));
+      tab.addEventListener("keydown", (event) => {
+        let target = null;
+        if (event.key === "ArrowRight" || event.key === "ArrowDown") target = current + 1;
+        if (event.key === "ArrowLeft" || event.key === "ArrowUp") target = current - 1;
+        if (event.key === "Home") target = 0;
+        if (event.key === "End") target = tabs.length - 1;
+        if (target === null) return;
+        event.preventDefault();
+        selectStep(target, true);
+      });
+    });
+    previous.addEventListener("click", () => selectStep(current - 1, false));
+    next.addEventListener("click", () => selectStep(current + 1, false));
+    infraGuide.querySelectorAll("[data-flow]").forEach((button) => {
+      button.addEventListener("click", () => {
+        flowName = button.getAttribute("data-flow");
+        flowStep = 0;
+        renderFlow();
+      });
+    });
+    if (flowPrev && flowNext) {
+      flowPrev.addEventListener("click", () => { flowStep--; renderFlow(); });
+      flowNext.addEventListener("click", () => { flowStep++; renderFlow(); });
+    }
+    renderFlow();
+    const syncOrientation = () => tablist.setAttribute("aria-orientation", innerWidth <= 940 ? "horizontal" : "vertical");
+    addEventListener("resize", syncOrientation);
+    syncOrientation();
+    selectStep(0, false);
+  }
 
   /* ---------- horloge de Paris ---------- */
   const clock = document.getElementById("clock");
@@ -156,10 +385,25 @@
     let zoomLastFocus = null;
     let loadToken = 0;
     let reader = { slug: "", total: 0, page: 1 };
+    let thumbObserver = null;
+    let pageObserver = null;
+
+    const loadImage = (img) => {
+      if (!img || !img.dataset.src) return;
+      img.loading = "eager";
+      img.src = img.dataset.src;
+      delete img.dataset.src;
+    };
+    const disconnectPageObservers = () => {
+      if (thumbObserver) thumbObserver.disconnect();
+      if (pageObserver) pageObserver.disconnect();
+      thumbObserver = null;
+      pageObserver = null;
+    };
 
     const getManifest = () => {
       if (!manifestP) {
-        manifestP = fetch("assets/pages/pages.json")
+        manifestP = fetch("assets/pages/pages.json?v=20261130", { cache: "no-cache" })
           .then((r) => { if (!r.ok) throw new Error("manifest"); return r.json(); })
           .catch(() => ({}));
       }
@@ -180,7 +424,7 @@
       mPages.querySelectorAll("[data-page-thumb]").forEach((thumb) => {
         const thumbPage = Number(thumb.getAttribute("data-page-thumb"));
         const on = thumbPage === page;
-        if (Math.abs(thumbPage - page) <= 3) thumb.querySelector("img").loading = "eager";
+        if (Math.abs(thumbPage - page) <= 3) loadImage(thumb.querySelector("img"));
         thumb.classList.toggle("on", on);
         if (on) {
           thumb.setAttribute("aria-current", "page");
@@ -189,7 +433,7 @@
       });
       mStage.querySelectorAll("[data-page-sheet]").forEach((sheet) => {
         const sheetPage = Number(sheet.getAttribute("data-page-sheet"));
-        if (Math.abs(sheetPage - page) <= 2) sheet.querySelector("img").loading = "eager";
+        if (Math.abs(sheetPage - page) <= 2) loadImage(sheet.querySelector("img"));
         sheet.querySelector("button").tabIndex = sheetPage === page ? 0 : -1;
       });
       if (activeThumb && changed) {
@@ -224,14 +468,22 @@
       stageTick = true;
       requestAnimationFrame(() => {
         stageTick = false;
-        const page = Math.round(mStage.scrollTop / mStage.clientHeight) + 1;
+        const sheets = [...mStage.querySelectorAll("[data-page-sheet]")];
+        const readingLine = mStage.scrollTop + mStage.clientHeight / 2;
+        let page = 1;
+        for (const sheet of sheets) {
+          if (sheet.offsetTop - mStage.offsetTop > readingLine) break;
+          page = Number(sheet.getAttribute("data-page-sheet"));
+        }
         syncPage(page);
       });
     }, { passive: true });
 
     const buildPages = async (src, startPage, withMorph) => {
       const slug = src.split("/").pop().replace(/\.pdf$/i, "");
+      const mediaVersion = ["dossier-e6", "tcs"].includes(slug) ? "?v=20261130" : "";
       const token = ++loadToken;
+      disconnectPageObservers();
       reader = { slug: "", total: 0, page: 1 };
       mPages.innerHTML = "";
       mStage.innerHTML = '<p class="dm-loading">ouverture du dossier…</p>';
@@ -250,6 +502,22 @@
       }
       const firstPage = Math.max(1, Math.min(info.preview, Number(startPage) || 1));
       reader = { slug, total: info.preview, page: 0 };
+      if ("IntersectionObserver" in window) {
+        thumbObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            loadImage(entry.target);
+            observer.unobserve(entry.target);
+          });
+        }, { root: mPages, rootMargin: "240px 0px" });
+        pageObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            loadImage(entry.target);
+            observer.unobserve(entry.target);
+          });
+        }, { root: mStage, rootMargin: "100% 0px" });
+      }
       let firstImage = null;
       for (let i = 1; i <= info.preview; i++) {
         const thumb = document.createElement("button");
@@ -258,15 +526,17 @@
         thumb.setAttribute("data-page-thumb", String(i));
         thumb.setAttribute("aria-label", `Afficher la page ${i}`);
         const thumbImg = document.createElement("img");
-        thumbImg.src = `assets/thumbs/${slug}-p${i}.jpg`;
+        thumbImg.dataset.src = `assets/thumbs/${slug}-p${i}.jpg${mediaVersion}`;
         thumbImg.alt = "";
         thumbImg.decoding = "async";
-        thumbImg.loading = Math.abs(i - firstPage) <= 3 ? "eager" : "lazy";
+        thumbImg.loading = "lazy";
         const label = document.createElement("span");
         label.textContent = `P. ${String(i).padStart(2, "0")}`;
         thumb.appendChild(thumbImg);
         thumb.appendChild(label);
         mPages.appendChild(thumb);
+        if (Math.abs(i - firstPage) <= 3 || !thumbObserver) loadImage(thumbImg);
+        else thumbObserver.observe(thumbImg);
 
         const sheet = document.createElement("div");
         sheet.className = "dm-sheet";
@@ -280,16 +550,18 @@
         const pageImg = document.createElement("img");
         pageImg.alt = `Page ${i} sur ${info.preview} — ${mTitle.textContent}`;
         pageImg.decoding = "async";
-        pageImg.loading = Math.abs(i - firstPage) <= 1 ? "eager" : "lazy";
+        pageImg.loading = "lazy";
+        pageImg.dataset.src = `assets/pages/${slug}-p${i}.jpg${mediaVersion}`;
         if (withMorph && i === firstPage) {
           firstImage = pageImg;
           pageImg.classList.add("dm-morph-target");
         }
         pageImg.addEventListener("load", () => pageImg.classList.add("is-ready"));
-        pageImg.src = `assets/pages/${slug}-p${i}.jpg`;
         pageButton.appendChild(pageImg);
         sheet.appendChild(pageButton);
         mStage.appendChild(sheet);
+        if (Math.abs(i - firstPage) <= 1) loadImage(pageImg);
+        else if (pageObserver) pageObserver.observe(pageImg);
       }
       mFoot.hidden = info.preview <= 1;
       showPage(firstPage);
@@ -400,6 +672,8 @@
       mTitle.textContent = title;
       mDl.setAttribute("href", src);
       mDl.setAttribute("download", src.split("/").pop());
+      let building = null;
+      disconnectPageObservers();
       if (kind === "img") {
         ++loadToken;
         mReader.hidden = true;
@@ -412,7 +686,7 @@
         mImg.hidden = true;
         mImg.removeAttribute("src");
         mReader.hidden = false;
-        var building = buildPages(src, startPage, Boolean(origin));
+        building = buildPages(src, startPage, Boolean(origin));
       }
       modal.hidden = false;
       document.body.classList.add("dm-open");
@@ -423,6 +697,7 @@
 
     const close = () => {
       ++loadToken;
+      disconnectPageObservers();
       modal.classList.remove("dm-full");
       if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
       modal.hidden = true;
@@ -436,17 +711,17 @@
       if (docLastFocus && docLastFocus.isConnected) docLastFocus.focus();
     };
 
-    document.querySelectorAll("[data-doc]").forEach((el) => {
-      el.addEventListener("click", (e) => {
-        e.preventDefault();
-        open(
-          el.getAttribute("data-doc"),
-          el.getAttribute("data-kind") || "pdf",
-          el.getAttribute("data-title") || "document",
-          Number(el.getAttribute("data-page")) || 1,
-          el.querySelector("img")
-        );
-      });
+    document.addEventListener("click", (e) => {
+      const el = e.target.closest("[data-doc]");
+      if (!el) return;
+      e.preventDefault();
+      open(
+        el.getAttribute("data-doc"),
+        el.getAttribute("data-kind") || "pdf",
+        el.getAttribute("data-title") || "document",
+        Number(el.getAttribute("data-page")) || 1,
+        el.querySelector("img")
+      );
     });
     modal.querySelectorAll("[data-close]").forEach((el) => el.addEventListener("click", close));
     mPages.addEventListener("click", (e) => {
@@ -536,9 +811,9 @@
     });
     addEventListener("keydown", (e) => {
       if (e.key !== "Escape") return;
-      if (pz && !pz.hidden) closeZoom();
-      else if (modal.classList.contains("dm-full")) exitFs();
-      else if (!modal.hidden) close();
+      if (pz && !pz.hidden) { e.preventDefault(); closeZoom(); }
+      else if (modal.classList.contains("dm-full")) { e.preventDefault(); exitFs(); }
+      else if (!modal.hidden) { e.preventDefault(); close(); }
     });
   }
 
@@ -622,8 +897,8 @@
           <p class="k2">sources suivies</p>
           <div class="vm-src">
             <a href="https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32022L2555" target="_blank" rel="noopener">EUR-Lex — directive (UE) 2022/2555 ↗</a>
-            <a href="https://www.cert.ssi.gouv.fr" target="_blank" rel="noopener">CERT-FR ↗</a>
-            <a href="assets/pdf/dossier-e5.pdf#page=19" target="_blank" rel="noopener">Dossier E5 — veille technologique, page 19 ↗</a>
+            <a href="https://cert.cyber.gouv.fr/" target="_blank" rel="noopener">CERT-FR ↗</a>
+            <a href="assets/pdf/dossier-e5.pdf#page=19" data-doc="assets/pdf/dossier-e5.pdf" data-kind="pdf" data-page="19" data-title="Dossier E5 — veille technologique">Dossier E5 — veille technologique, page 19 ↗</a>
           </div>`
       },
       orange: {
@@ -737,7 +1012,22 @@
       if (target) target.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
     });
     vmod.querySelectorAll("[data-vclose]").forEach((el) => el.addEventListener("click", closeV));
-    addEventListener("keydown", (e) => { if (e.key === "Escape" && !vmod.hidden) closeV(); });
+    vmod.addEventListener("keydown", (e) => {
+      if (e.key !== "Tab") return;
+      const box = vmod.querySelector(".vm-box");
+      const focusable = [...box.querySelectorAll('button:not([disabled]), input, a[href], [tabindex]:not([tabindex="-1"])')]
+        .filter((el) => el.offsetParent !== null);
+      if (!focusable.length) return;
+      const first = focusable[0], last = focusable[focusable.length - 1];
+      if (e.shiftKey && (document.activeElement === first || !box.contains(document.activeElement))) {
+        e.preventDefault(); last.focus();
+      } else if (!e.shiftKey && (document.activeElement === last || !box.contains(document.activeElement))) {
+        e.preventDefault(); first.focus();
+      }
+    });
+    addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !e.defaultPrevented && !vmod.hidden) closeV();
+    });
   }
 
   /* ---------- menu mobile ---------- */
@@ -951,9 +1241,22 @@
         });
       });
 
+      /* La visite guidée reste accessible depuis la recherche globale. */
+      const guide = document.getElementById("infrastructure");
+      if (guide) {
+        add({
+          group: "Portfolio", key: "guide-infrastructure",
+          title: "Visite guidée de l'infrastructure ImmoSud",
+          desc: guide.querySelector(".infra-intro > p:last-child").textContent,
+          meta: "projets · TP ImmoSud · 7 étapes", ref: "E6", el: guide,
+          actionLabel: "ouvrir la visite guidée",
+          extra: "WAN pfSense Snort trunk P8 commutateur Cisco administration Proxmox VLAN serveurs collaborateurs invités UniFi DMZ Hyper-V Zevenet WEB 1 WEB 2",
+        });
+      }
+
       /* Documents d'archive, tableau de synthèse et CV. */
       document.querySelectorAll("[data-doc]").forEach((el) => {
-        if (el.closest(".pcard")) return;
+        if (el.closest(".pcard") || el.closest(".infra-guide")) return;
         const card = el.closest(".dcard") || el.closest(".tcs");
         const title = card && card.querySelector("h4") ? card.querySelector("h4").textContent :
           card && card.querySelector("h3") ? card.querySelector("h3").textContent : el.getAttribute("data-title");
@@ -1435,12 +1738,23 @@
       const c = txt.slice(0, 240);
       return c.slice(0, c.lastIndexOf(" ")).trimEnd() + "…";
     };
+    const parseDate = (value) => {
+      const match = String(value || "").match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2})(?::(\d{2}))?)?/);
+      if (match) {
+        const hasTime = match[4] !== undefined;
+        const date = new Date(Date.UTC(
+          Number(match[1]), Number(match[2]) - 1, Number(match[3]),
+          hasTime ? Number(match[4]) : 12, hasTime ? Number(match[5]) : 0,
+          hasTime ? Number(match[6] || 0) : 0
+        ));
+        return Number.isNaN(date.getTime()) ? null : date;
+      }
+      const timestamp = Date.parse(value);
+      return Number.isNaN(timestamp) ? null : new Date(timestamp);
+    };
     const fmtDate = (d, long) => {
-      const day = String(d || "").match(/^(\d{4})-(\d{2})-(\d{2})/);
-      const date = day
-        ? new Date(Date.UTC(Number(day[1]), Number(day[2]) - 1, Number(day[3]), 12))
-        : new Date(d);
-      if (Number.isNaN(date.getTime())) return "";
+      const date = parseDate(d);
+      if (!date) return "";
       return new Intl.DateTimeFormat("fr-FR", {
         day: "numeric", month: long ? "long" : "short", year: "numeric", timeZone: "UTC"
       }).format(date);
@@ -1448,13 +1762,20 @@
     const officialLink = (value) => {
       try {
         const url = new URL(value);
-        const hosts = ["cert.cyber.gouv.fr", "www.cert.cyber.gouv.fr", "cert.ssi.gouv.fr", "www.cert.ssi.gouv.fr"];
-        return url.protocol === "https:" && hosts.includes(url.hostname) ? url.href : HOME;
+        const oldHosts = ["cert.ssi.gouv.fr", "www.cert.ssi.gouv.fr"];
+        const hosts = ["cert.cyber.gouv.fr", "www.cert.cyber.gouv.fr", ...oldHosts];
+        if (url.protocol !== "https:" || !hosts.includes(url.hostname)) return HOME;
+        if (oldHosts.includes(url.hostname)) url.hostname = "cert.cyber.gouv.fr";
+        return url.href;
       } catch { return HOME; }
     };
     const render = (items) => {
+      const timestamp = (item) => {
+        const date = parseDate(item.date);
+        return date ? date.getTime() : 0;
+      };
       live.innerHTML = "";
-      [...items].sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 5).forEach((it) => {
+      [...items].sort((a, b) => timestamp(b) - timestamp(a)).slice(0, 5).forEach((it) => {
         const row = document.createElement("div");
         row.className = "jrow";
         row.innerHTML =

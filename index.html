@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=71">
+<link rel="stylesheet" href="styles.css?v=76">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 62' fill='none'%3E%3Cpath d='M4 31 C 22 8, 78 8, 96 31 C 78 54, 22 54, 4 31 Z' stroke='%231c1a16' stroke-width='4'/%3E%3Ccircle cx='50' cy='31' r='13.5' stroke='%23b08d3e' stroke-width='4'/%3E%3Ccircle cx='50' cy='31' r='6' fill='%231c1a16'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -64,6 +64,9 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
       </button>
       <button id="navToggle" aria-label="ouvrir le menu" aria-expanded="false"><span></span><span></span></button>
+      <button id="presentationToggle" class="presentation-toggle" aria-label="activer le mode soutenance" aria-pressed="false" aria-controls="presentationBar" aria-keyshortcuts="Alt+P" title="mode soutenance · Alt+P">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4M7 12l2-2 2 2 4-4 2 2"/></svg>
+      </button>
       <button id="themeToggle" aria-label="changer de thème">
         <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
         <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
@@ -73,14 +76,25 @@
   </div>
 </header>
 
+<div class="presentation-bar" id="presentationBar" role="region" aria-label="Raccourcis du mode soutenance" hidden>
+  <span class="presentation-caption">soutenance · preuves essentielles</span>
+  <button type="button" data-doc="assets/pdf/tcs.pdf" data-kind="pdf" data-title="Tableau de synthèse des compétences — BTS SIO SISR">tableau de synthèse</button>
+  <button type="button" data-doc="assets/pdf/dossier-e5.pdf" data-kind="pdf" data-title="Dossier E5 — Support et mise à disposition des services informatiques">dossier E5</button>
+  <button type="button" data-doc="assets/pdf/dossier-e6.pdf" data-kind="pdf" data-title="Dossier E6 — Administration des systèmes et des réseaux">dossier E6</button>
+  <button type="button" data-doc="assets/cartographie-s4p1.jpg" data-kind="img" data-title="Cartographie réseau — TP ImmoSud (S4P1)">cartographie</button>
+  <a href="#veilles">veilles</a>
+  <button type="button" class="presentation-exit" data-presentation-exit>quitter le mode</button>
+</div>
+
 <!-- ================= HÉROS ================= -->
 <div class="hero">
   <div class="wrap hero-wrap">
     <p class="hero-meta rv"><span>A/00 · accueil</span><span class="hm-mid">portfolio — édition 2026</span><span>France<span class="hm-geo"> · 46.54° N, 2.43° E</span></span></p>
     <div class="hero-cols">
       <div class="hero-main">
+        <p class="hero-status rv"><i aria-hidden="true"></i><span>en alternance chez <b>Orange</b></span><span class="hs-sep">·</span><span>BTS SIO SISR — session 2027</span></p>
         <h1 class="rv"><span class="hl"><span class="hl-in">« Bien faire,</span></span><span class="hl"><span class="hl-in"><em>puis l'écrire</em>. »</span></span></h1>
-        <p class="sub rv d1">chez <b>Orange</b>, je diagnostique les incidents N1–N2 et je prépare les postes Windows 11, en parallèle de mon <b>BTS SIO option SISR</b> à l'IFC Marseille, je transforme ces interventions et mes TP en procédures vérifiables</p>
+        <p class="sub rv d1">je suis <b>technicien soutien de proximité</b> chez Orange et étudiant en <b>BTS SIO option SISR</b> à l'IFC Marseille, je diagnostique les incidents N1–N2, je prépare les postes Windows 11 et je documente mes interventions et mes TP</p>
         <dl class="spec-rows rv d2">
           <div><dt>identité</dt><dd>Antoine Soler-Mores</dd></div>
           <div><dt>statut</dt><dd>BTS SIO SISR — 2<sup>e</sup> année · IFC Marseille</dd></div>
@@ -91,6 +105,7 @@
           <a class="btn pri" href="#apropos">découvrir mon profil</a>
           <a class="btn" href="#projets">voir mes projets</a>
         </div>
+        <a class="hero-infra-link rv d3" href="#infrastructure">visiter l'infrastructure du TP ImmoSud <span aria-hidden="true">→</span></a>
       </div>
       <figure class="hero-fig rv d2">
         <div class="fig-frame" id="figFrame" role="button" tabindex="0" aria-expanded="false" aria-label="Œil signature — appuyer pour afficher le relevé technique">
@@ -199,13 +214,13 @@
         <div class="p-meta"><b>Projet scolaire · épreuve E6</b><span>IFC — TP ImmoSud</span></div>
         <div class="project-pages" aria-label="Aperçu du dossier E6">
           <a class="project-page" href="assets/pdf/dossier-e6.pdf" target="_blank" rel="noopener" data-doc="assets/pdf/dossier-e6.pdf" data-kind="pdf" data-page="1" data-title="Dossier E6 — Administration des systèmes et des réseaux" aria-label="Ouvrir le dossier E6 à la page 1">
-            <img src="assets/previews/dossier-e6-p1.jpg" width="1500" height="2122" alt="Couverture du dossier E6" loading="lazy" decoding="async"><span>couverture · p. 01</span>
+            <img src="assets/previews/dossier-e6-p1.jpg?v=20261130" width="1500" height="2122" alt="Couverture du dossier E6" loading="lazy" decoding="async"><span>couverture · p. 01</span>
           </a>
-          <a class="project-page" href="assets/pdf/dossier-e6.pdf#page=9" target="_blank" rel="noopener" data-doc="assets/pdf/dossier-e6.pdf" data-kind="pdf" data-page="9" data-title="Dossier E6 — Administration des systèmes et des réseaux" aria-label="Ouvrir le dossier E6 à la page 9">
-            <img src="assets/previews/dossier-e6-p9.jpg" width="1500" height="1061" alt="Cartographie de l'infrastructure à la page 9 du dossier E6" loading="lazy" decoding="async"><span>infrastructure · p. 09</span>
+          <a class="project-page" href="assets/pdf/dossier-e6.pdf#page=10" target="_blank" rel="noopener" data-doc="assets/pdf/dossier-e6.pdf" data-kind="pdf" data-page="10" data-title="Dossier E6 — Administration des systèmes et des réseaux" aria-label="Ouvrir le dossier E6 à la page 10">
+            <img src="assets/previews/dossier-e6-p10.jpg?v=20261130" width="1500" height="1061" alt="Cartographie de l'infrastructure à la page 10 du dossier E6" loading="lazy" decoding="async"><span>infrastructure · p. 10</span>
           </a>
-          <a class="project-page" href="assets/pdf/dossier-e6.pdf#page=49" target="_blank" rel="noopener" data-doc="assets/pdf/dossier-e6.pdf" data-kind="pdf" data-page="49" data-title="Dossier E6 — Administration des systèmes et des réseaux" aria-label="Ouvrir le dossier E6 à la page 49">
-            <img src="assets/previews/dossier-e6-p49.jpg" width="1500" height="2122" alt="Utilisateurs et groupes Active Directory à la page 49 du dossier E6" loading="lazy" decoding="async"><span>utilisateurs AD · p. 49</span>
+          <a class="project-page" href="assets/pdf/dossier-e6.pdf#page=23" target="_blank" rel="noopener" data-doc="assets/pdf/dossier-e6.pdf" data-kind="pdf" data-page="23" data-title="Dossier E6 — Administration des systèmes et des réseaux" aria-label="Ouvrir le dossier E6 à la page 23">
+            <img src="assets/previews/dossier-e6-p23.jpg?v=20261130" width="1500" height="2122" alt="Utilisateurs et groupes Active Directory à la page 23 du dossier E6" loading="lazy" decoding="async"><span>utilisateurs AD · p. 23</span>
           </a>
         </div>
         <h3>Administration des systèmes et des réseaux</h3>
@@ -214,9 +229,11 @@
         <div class="tags">
           <button type="button" class="tag" disabled data-proof-query="pfSense" aria-label="Rechercher les preuves : pfSense">pfSense</button><button type="button" class="tag" disabled data-proof-query="Snort" aria-label="Rechercher les preuves : Snort">Snort</button><button type="button" class="tag" disabled data-proof-query="Cisco" aria-label="Rechercher les preuves : Cisco">Cisco</button><button type="button" class="tag" disabled data-proof-query="Active Directory" aria-label="Rechercher les preuves : Active Directory">AD DS</button><button type="button" class="tag" disabled data-proof-query="Exchange 2019" aria-label="Rechercher les preuves : Exchange 2019">Exchange 2019</button><button type="button" class="tag" disabled data-proof-query="Zabbix" aria-label="Rechercher les preuves : Zabbix">Zabbix</button><button type="button" class="tag" disabled data-proof-query="Xivo" aria-label="Rechercher les preuves : Xivo">Xivo</button><button type="button" class="tag" disabled data-proof-query="Proxmox" aria-label="Rechercher les preuves : Proxmox">Proxmox</button>
         </div>
-        <div class="pfoot"><span class="f">dossier E6 — 86 pages</span><button class="btn sm" data-doc="assets/pdf/dossier-e6.pdf" data-kind="pdf" data-title="Dossier E6 — Administration des systèmes et des réseaux">aperçu du dossier</button></div>
+        <div class="pfoot"><span class="f">dossier E6 — 51 pages</span><button class="btn sm" data-doc="assets/pdf/dossier-e6.pdf" data-kind="pdf" data-title="Dossier E6 — Administration des systèmes et des réseaux">aperçu du dossier</button></div>
       </article>
     </div>
+
+
   </div>
 
 </section>
@@ -362,7 +379,7 @@
           <b>Chargement des avis…</b>
           <p>les derniers avis du CERT-FR sont en cours de chargement</p>
         </div>
-        <span class="jsrc">source : <a href="https://www.cert.ssi.gouv.fr" target="_blank" rel="noopener">CERT-FR</a></span>
+        <span class="jsrc">source : <a href="https://cert.cyber.gouv.fr" target="_blank" rel="noopener">CERT-FR</a></span>
       </div>
     </div>
 
@@ -388,7 +405,7 @@
           <b>Fin du support standard de Windows 10 22H2</b>
           <p>je retiens la recommandation du CERT-FR, migrer vers une version supportée ou isoler les systèmes impossibles à migrer, le CERT-FR indiquait aussi que 68 % des postes des organismes utilisant son service ADS fonctionnaient encore avec une version antérieure à Windows 11</p>
         </div>
-        <span class="jsrc">source : <a href="https://www.cert.ssi.gouv.fr/actualite/CERTFR-2025-ACT-017/" target="_blank" rel="noopener">CERT-FR</a></span>
+        <span class="jsrc">source : <a href="https://cert.cyber.gouv.fr/actualite/CERTFR-2025-ACT-017/" target="_blank" rel="noopener">CERT-FR</a></span>
       </div>
 
       <div class="jrow">
@@ -440,6 +457,196 @@
   <div class="wrap">
     <div class="shead rv"><span class="snum">A/06</span><h2 class="stitle">Documentation</h2></div>
     <p class="ssub rv">je rassemble ici les dossiers et procédures issus de mes manipulations, chaque fiche permet de consulter les commandes, les captures et les tests, puis de télécharger le document</p>
+
+    <!-- visite guidée de la cartographie réelle, sans modifier son contenu technique -->
+    <div class="infra-guide rv" id="infrastructure">
+      <div class="infra-intro">
+        <p class="infra-k">lecture guidée · TP ImmoSud</p>
+        <h3 id="infraTitle">Comprendre l'infrastructure, couche par couche</h3>
+        <p>je pars de ma cartographie et je mets successivement en avant chaque équipement et chaque réseau, chaque étape explique son rôle puis renvoie vers les procédures et les tests correspondants</p>
+      </div>
+      <div class="infra-layout">
+        <div class="infra-step-list" role="tablist" aria-label="Étapes de la visite de l'infrastructure" aria-orientation="vertical">
+          <button class="infra-step" id="infra-tab-0" type="button" role="tab" aria-selected="true" aria-controls="infra-panel-0" data-infra-step="0">
+            <span class="infra-no">01</span><span class="infra-label"><b>vue d'ensemble</b><small>lire la topologie</small></span>
+          </button>
+          <button class="infra-step" id="infra-tab-1" type="button" role="tab" aria-selected="false" aria-controls="infra-panel-1" data-infra-step="1" data-focus="55,0,15,31" tabindex="-1">
+            <span class="infra-no">02</span><span class="infra-label"><b>filtrer et détecter</b><small>WAN · pfSense · Snort</small></span>
+          </button>
+          <button class="infra-step" id="infra-tab-2" type="button" role="tab" aria-selected="false" aria-controls="infra-panel-2" data-infra-step="2" data-focus="48,29,21,26" tabindex="-1">
+            <span class="infra-no">03</span><span class="infra-label"><b>distribuer les VLAN</b><small>trunk P8 · commutateur</small></span>
+          </button>
+          <button class="infra-step" id="infra-tab-3" type="button" role="tab" aria-selected="false" aria-controls="infra-panel-3" data-infra-step="3" data-focus="65,42,16,19" tabindex="-1">
+            <span class="infra-no">04</span><span class="infra-label"><b>administrer</b><small>LAN admin · port P7</small></span>
+          </button>
+          <button class="infra-step" id="infra-tab-4" type="button" role="tab" aria-selected="false" aria-controls="infra-panel-4" data-infra-step="4" data-focus="0,57,53,43" tabindex="-1">
+            <span class="infra-no">05</span><span class="infra-label"><b>héberger les services</b><small>Proxmox · VLAN 26</small></span>
+          </button>
+          <button class="infra-step" id="infra-tab-5" type="button" role="tab" aria-selected="false" aria-controls="infra-panel-5" data-infra-step="5" data-focus="54,52,31,40" tabindex="-1">
+            <span class="infra-no">06</span><span class="infra-label"><b>séparer les usages</b><small>VLAN 46 · VLAN 56</small></span>
+          </button>
+          <button class="infra-step" id="infra-tab-6" type="button" role="tab" aria-selected="false" aria-controls="infra-panel-6" data-infra-step="6" data-focus="77,20,23,33" tabindex="-1">
+            <span class="infra-no">07</span><span class="infra-label"><b>présenter la DMZ</b><small>Hyper-V · Zevenet · web</small></span>
+          </button>
+          <button class="infra-step" id="infra-tab-7" type="button" role="tab" aria-selected="false" aria-controls="infra-panel-7" data-infra-step="7" tabindex="-1">
+            <span class="infra-no">08</span><span class="infra-label"><b>suivre un flux</b><small>messagerie · invité · DNS</small></span>
+          </button>
+        </div>
+
+        <div class="infra-content">
+          <div class="infra-map" id="infraMap">
+            <img src="assets/cartographie-s4p1.jpg" width="2207" height="1092" alt="Cartographie réseau du TP ImmoSud utilisée pour la visite guidée" loading="lazy" decoding="async">
+            <span class="infra-highlight" id="infraHighlight" aria-hidden="true" hidden></span>
+            <svg class="infra-route" id="infraRoute" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" hidden><polyline id="infraRouteLine" points=""/></svg>
+            <span class="infra-route-node" id="infraRouteNode" aria-hidden="true" hidden></span>
+            <span class="infra-map-label">cartographie originale · ImmoSud S4P1</span>
+            <button class="infra-map-open" type="button" data-doc="assets/cartographie-s4p1.jpg" data-kind="img" data-title="Cartographie réseau — TP ImmoSud (S4P1)" aria-label="Agrandir la cartographie complète">agrandir <span aria-hidden="true">↗</span></button>
+          </div>
+
+          <div class="infra-panels">
+            <article class="infra-panel" id="infra-panel-0" role="tabpanel" aria-labelledby="infra-tab-0">
+              <p class="infra-panel-k">01 / 08 · vue d'ensemble</p>
+              <h4>Repérer les réseaux et leurs dépendances</h4>
+              <div class="infra-explain">
+                <p><span>à quoi ça sert</span>cette vue permet de comprendre comment les équipements sont reliés et quels réseaux dépendent de pfSense, avant de lire les configurations une par une</p>
+                <p><span>ce que je fais</span>je pars du WAN, je suis les liaisons vers le commutateur, les postes et les hyperviseurs, puis je confronte cette lecture au dossier E6 et à la cartographie complète</p>
+              </div>
+              <ul class="infra-facts"><li>WAN et LAN d'administration</li><li>VLAN serveurs, collaborateurs et invités</li><li>Proxmox, Hyper-V et DMZ</li></ul>
+              <div class="infra-doc-links">
+                <button class="btn sm pri" type="button" data-doc="assets/cartographie-s4p1.jpg" data-kind="img" data-title="Cartographie réseau — TP ImmoSud (S4P1)">ouvrir le schéma complet</button>
+                <button class="btn sm" type="button" data-doc="assets/pdf/dossier-e6.pdf" data-kind="pdf" data-page="10" data-title="Dossier E6 — cartographie à la page 10">dossier E6 · page 10</button>
+              </div>
+            </article>
+
+            <article class="infra-panel" id="infra-panel-1" role="tabpanel" aria-labelledby="infra-tab-1" hidden>
+              <p class="infra-panel-k">02 / 08 · filtrage et détection</p>
+              <h4>Relier les réseaux et surveiller le WAN</h4>
+              <div class="infra-explain">
+                <p><span>à quoi ça sert</span>pfSense relie les réseaux tout en appliquant le filtrage, Snort complète ce rôle en signalant les flux suspects observés sur le WAN, sans les bloquer dans cette configuration</p>
+                <p><span>ce que je fais</span>je connecte le WAN à igc0, le trunk à igc1 et la DMZ à igc2, j'installe Snort sur le pare-feu puis je consulte les alertes générées</p>
+              </div>
+              <ul class="infra-facts"><li>igc0 · WAN</li><li>igc1 · trunk vers le commutateur</li><li>igc2 · DMZ</li></ul>
+              <div class="infra-doc-links">
+                <button class="btn sm pri" type="button" data-doc="assets/pdf/pfsense.pdf" data-kind="pdf" data-title="Procédure pfSense — installation et configuration du pare-feu">procédure pfSense</button>
+                <button class="btn sm" type="button" data-doc="assets/pdf/snort.pdf" data-kind="pdf" data-title="Procédure Snort — détection d'intrusions sur pfSense">procédure Snort</button>
+              </div>
+            </article>
+
+            <article class="infra-panel" id="infra-panel-2" role="tabpanel" aria-labelledby="infra-tab-2" hidden>
+              <p class="infra-panel-k">03 / 08 · commutation</p>
+              <h4>Transporter les VLAN jusqu'à chaque équipement</h4>
+              <div class="infra-explain">
+                <p><span>à quoi ça sert</span>le trunk fait passer plusieurs VLAN dans une seule liaison, les ports d'accès rattachent ensuite chaque poste ou équipement au réseau qui lui est destiné</p>
+                <p><span>ce que je fais</span>je configure le trunk P8 entre pfSense et le commutateur, je règle les ports d'accès puis je vérifie le réseau et l'adressage obtenus par les équipements</p>
+              </div>
+              <ul class="infra-facts"><li>P8 · trunk pfSense et commutateur</li><li>commutateur · 10.4.1.2/29</li><li>VLAN 26, 46 et 56</li></ul>
+              <div class="infra-doc-links">
+                <button class="btn sm pri" type="button" data-doc="assets/pdf/switch-cisco.pdf" data-kind="pdf" data-title="Procédure Cisco — configuration du Catalyst C1200-16P-2G">procédure Cisco</button>
+                <button class="btn sm" type="button" data-doc="assets/pdf/pfsense.pdf" data-kind="pdf" data-title="Procédure pfSense — interfaces et VLAN">configuration des VLAN</button>
+              </div>
+            </article>
+
+            <article class="infra-panel" id="infra-panel-3" role="tabpanel" aria-labelledby="infra-tab-3" hidden>
+              <p class="infra-panel-k">04 / 08 · administration</p>
+              <h4>Centraliser la gestion des équipements</h4>
+              <div class="infra-explain">
+                <p><span>à quoi ça sert</span>ce LAN regroupe l'accès aux interfaces d'administration, il évite de mélanger la gestion des équipements avec le trafic des utilisateurs</p>
+                <p><span>ce que je fais</span>je raccorde le PC admin au port P7, je lui attribue son adresse puis j'utilise ce poste pour administrer pfSense, le commutateur et Proxmox</p>
+              </div>
+              <ul class="infra-facts"><li>LAN admin · 10.4.1.0/29</li><li>PC admin · 10.4.1.6/29</li><li>P7 · port d'accès</li></ul>
+              <div class="infra-doc-links">
+                <button class="btn sm pri" type="button" data-doc="assets/pdf/switch-cisco.pdf" data-kind="pdf" data-title="Procédure Cisco — adressage et ports d'administration">adressage du commutateur</button>
+                <button class="btn sm" type="button" data-doc="assets/pdf/vm-proxmox.pdf" data-kind="pdf" data-title="Procédure Proxmox — création d'une machine virtuelle">procédure Proxmox</button>
+              </div>
+            </article>
+
+            <article class="infra-panel" id="infra-panel-4" role="tabpanel" aria-labelledby="infra-tab-4" hidden>
+              <p class="infra-panel-k">05 / 08 · virtualisation et services</p>
+              <h4>Attribuer une VM à chaque service</h4>
+              <div class="infra-explain">
+                <p><span>à quoi ça sert</span>Proxmox fait fonctionner plusieurs serveurs sur un même hôte physique, chaque VM conserve un rôle précis tout en partageant les ressources de l'hôte</p>
+                <p><span>ce que je fais</span>je crée les VM, je les raccorde au réseau prévu puis j'installe et je vérifie les services du TP, les liens ci-dessous regroupent toutes les procédures disponibles pour ces déploiements</p>
+              </div>
+              <ul class="infra-facts"><li>VLAN 26 · 192.168.26.0/24</li><li>Proxmox · 192.168.26.253/24</li><li>passerelle · 192.168.26.254</li></ul>
+              <div class="infra-service-links" aria-label="Procédures des services hébergés">
+                <button class="infra-service" type="button" data-doc="assets/pdf/vm-proxmox.pdf" data-kind="pdf" data-title="Procédure Proxmox — création d'une machine virtuelle"><b>Proxmox</b><small>création d'une VM</small></button>
+                <button class="infra-service" type="button" data-doc="assets/pdf/vm-ad1.pdf" data-kind="pdf" data-title="Procédure VM AD1 — contrôleur de domaine principal"><b>AD1</b><small>domaine · DNS · DHCP</small></button>
+                <button class="infra-service" type="button" data-doc="assets/pdf/vm-ad2.pdf" data-kind="pdf" data-title="Procédure VM AD2 — serveur membre du domaine"><b>AD2</b><small>serveur membre</small></button>
+                <button class="infra-service" type="button" data-doc="assets/pdf/exchange-2019.pdf" data-kind="pdf" data-title="Procédure — installation d'Exchange Server 2019"><b>Exchange 2019</b><small>messagerie</small></button>
+                <button class="infra-service" type="button" data-doc="assets/pdf/vm-zabbix.pdf" data-kind="pdf" data-title="Procédure VM Zabbix — supervision de l'infrastructure"><b>Zabbix</b><small>supervision</small></button>
+                <button class="infra-service" type="button" data-doc="assets/pdf/vm-xivo.pdf" data-kind="pdf" data-title="Procédure VM XIVO — téléphonie IP"><b>XIVO</b><small>téléphonie IP</small></button>
+                <button class="infra-service" type="button" data-doc="assets/pdf/vm-fog.pdf" data-kind="pdf" data-title="Procédure VM FOG — déploiement d'images"><b>FOG</b><small>déploiement PXE</small></button>
+                <button class="infra-service" type="button" data-doc="assets/pdf/vm-unify.pdf" data-kind="pdf" data-title="Procédure VM UniFi — contrôleur Wi-Fi"><b>UniFi</b><small>contrôleur Wi-Fi</small></button>
+                <button class="infra-service" type="button" data-doc="assets/pdf/vm-artica.pdf" data-kind="pdf" data-title="Procédure VM ARTICA — proxy et filtrage"><b>ARTICA</b><small>proxy et filtrage</small></button>
+                <button class="infra-service" type="button" data-doc="assets/pdf/tp-gpo-immosud.pdf" data-kind="pdf" data-title="TP ImmoSud — services, utilisateurs et stratégies de groupe"><b>TP AD / GPO</b><small>utilisateurs et stratégies</small></button>
+              </div>
+            </article>
+
+            <article class="infra-panel" id="infra-panel-5" role="tabpanel" aria-labelledby="infra-tab-5" hidden>
+              <p class="infra-panel-k">06 / 08 · segmentation des usages</p>
+              <h4>Distinguer les collaborateurs et les invités</h4>
+              <div class="infra-explain">
+                <p><span>à quoi ça sert</span>la séparation des VLAN permet d'appliquer un adressage, un DHCP et des règles de filtrage différents, le Wi-Fi invité reste ainsi isolé des postes collaborateurs</p>
+                <p><span>ce que je fais</span>je raccorde les collaborateurs au port P3 et la borne UniFi au port P4, je configure les deux réseaux puis je vérifie l'attribution des adresses et l'isolation prévue</p>
+              </div>
+              <ul class="infra-facts"><li>collaborateurs · 192.168.46.0/24</li><li>Wi-Fi invité · 192.168.56.0/24</li><li>P3 · collaborateurs · P4 · UniFi</li></ul>
+              <div class="infra-doc-links">
+                <button class="btn sm pri" type="button" data-doc="assets/pdf/vm-unify.pdf" data-kind="pdf" data-title="Procédure VM UniFi — contrôleur Wi-Fi">Wi-Fi invité UniFi</button>
+                <button class="btn sm" type="button" data-doc="assets/pdf/pfsense.pdf" data-kind="pdf" data-title="Procédure pfSense — DHCP et filtrage des VLAN">DHCP et filtrage</button>
+              </div>
+            </article>
+
+            <article class="infra-panel" id="infra-panel-6" role="tabpanel" aria-labelledby="infra-tab-6" hidden>
+              <p class="infra-panel-k">07 / 08 · DMZ et publication web</p>
+              <h4>Publier les serveurs web sans les mélanger au LAN</h4>
+              <div class="infra-explain">
+                <p><span>à quoi ça sert</span>la DMZ accueille les services destinés à être publiés tout en les séparant du réseau interne, Zevenet répartit les requêtes entre WEB 1 et WEB 2</p>
+                <p><span>ce que je fais</span>je relie la DMZ à pfSense par igc2, j'héberge WEB 1, WEB 2 et Zevenet sur Hyper-V puis je documente leur adressage et leurs connexions</p>
+              </div>
+              <ul class="infra-facts"><li>DMZ · 192.168.36.0/24</li><li>Hyper-V · 192.168.36.2/24</li><li>Zevenet · 192.168.36.5/24</li></ul>
+              <div class="infra-doc-links">
+                <button class="btn sm pri" type="button" data-doc="assets/cartographie-s4p1.jpg" data-kind="img" data-title="Cartographie réseau — DMZ du TP ImmoSud">voir la DMZ sur le schéma</button>
+                <span class="infra-pending">procédure NAT / DMZ · à venir</span>
+              </div>
+            </article>
+
+            <article class="infra-panel flow-panel" id="infra-panel-7" role="tabpanel" aria-labelledby="infra-tab-7" hidden>
+              <p class="infra-panel-k">08 / 08 · suivi de flux et diagnostic</p>
+              <h4>Suivre une communication ou isoler une panne</h4>
+              <div class="infra-explain">
+                <p><span>à quoi ça sert</span>au lieu de regarder seulement les équipements, je suis le chemin d'un flux et je vérifie chaque dépendance, l'adressage, le VLAN, le filtrage puis le service</p>
+                <p><span>comment le lire</span>le point doré indique l'étape active sur la cartographie originale, chaque contrôle précise le résultat attendu et renvoie vers la preuve publiée correspondante</p>
+              </div>
+              <div class="flow-scenarios" role="group" aria-label="Choisir un scénario de flux">
+                <button type="button" data-flow="mail" aria-pressed="true"><b>messagerie</b><small>VLAN 46 → Exchange</small></button>
+                <button type="button" data-flow="guest" aria-pressed="false"><b>isolation invité</b><small>VLAN 56 → réseau interne</small></button>
+                <button type="button" data-flow="dns" aria-pressed="false"><b>panne DNS</b><small>poste → AD1</small></button>
+              </div>
+              <ol class="flow-path" id="flowPath" aria-label="Étapes du scénario"></ol>
+              <div class="flow-readout">
+                <p class="flow-meta" id="flowMeta"></p>
+                <h5 id="flowTitle"></h5>
+                <p id="flowText"></p>
+                <div class="flow-command"><span>commande / contrôle</span><code id="flowCommand"></code></div>
+                <div class="infra-doc-links" id="flowLinks"></div>
+              </div>
+              <div class="flow-controls">
+                <button id="flowPrev" type="button">← contrôle précédent</button>
+                <span id="flowStepStatus" aria-live="polite"></span>
+                <button id="flowNext" type="button">contrôle suivant →</button>
+              </div>
+            </article>
+          </div>
+
+          <div class="infra-controls">
+            <button id="infraPrev" type="button" disabled>← précédent</button>
+            <span id="infraProgress" aria-live="polite">01 / 08</span>
+            <button id="infraNext" type="button">suivant →</button>
+          </div>
+        </div>
+      </div>
+      <noscript><p class="note">activez JavaScript pour la visite guidée, la cartographie reste disponible dans la documentation</p></noscript>
+    </div>
 
     <div class="archive-tools" id="archiveTools">
       <label class="archive-search" for="archiveSearch">
@@ -493,19 +700,19 @@
       <p>ces documents présentent les configurations et les vérifications réalisées dans les TP ImmoSud et CyberPeak</p>
     </div>
     <div class="dgrid" data-archive-group="e6">
-      <button class="card dcard rv d1" data-doc="assets/pdf/dossier-e6.pdf" data-kind="pdf" data-title="Dossier E6 — Administration des systèmes et des réseaux">
-        <span class="spec"><span class="sref">E6·01</span><span class="scat">dossier · 86 p.</span></span>
-        <span class="thumb"><img src="assets/thumbs/dossier-e6.jpg" alt="Aperçu du dossier E6"><span class="tno">N° 03</span></span>
-        <h4>Dossier E6</h4>
-        <p>je configure le réseau et les services d'ImmoSud, je réalise les plans de tests puis je joins les preuves d'administration correspondantes</p>
-        <span class="st">dossier — épreuve e6 · 86 pages</span>
-      </button>
       <button class="card dcard rv d1" data-doc="assets/cartographie-s4p1.jpg" data-kind="img" data-title="Cartographie réseau — TP ImmoSud (S4P1)">
-        <span class="spec"><span class="sref">E6·02</span><span class="scat">schéma · 1 p.</span></span>
-        <span class="thumb"><img src="assets/cartographie-s4p1.jpg" alt="Cartographie réseau du TP ImmoSud"><span class="tno">N° 04</span></span>
+        <span class="spec"><span class="sref">E6·01</span><span class="scat">schéma · 1 p.</span></span>
+        <span class="thumb"><img src="assets/cartographie-s4p1.jpg" alt="Cartographie réseau du TP ImmoSud"><span class="tno">N° 03</span></span>
         <h4>Cartographie réseau</h4>
         <p>le schéma situe pfSense, Snort, les VLAN, la DMZ et les machines virtuelles Proxmox pour lire l'infrastructure avant de passer aux configurations</p>
         <span class="st">schéma — immosud s4p1 · 1 page</span>
+      </button>
+      <button class="card dcard rv d1" data-doc="assets/pdf/dossier-e6.pdf" data-kind="pdf" data-title="Dossier E6 — Administration des systèmes et des réseaux">
+        <span class="spec"><span class="sref">E6·02</span><span class="scat">dossier · 51 p.</span></span>
+        <span class="thumb"><img src="assets/thumbs/dossier-e6.jpg?v=20261130" alt="Aperçu du dossier E6"><span class="tno">N° 04</span></span>
+        <h4>Dossier E6</h4>
+        <p>je configure le réseau et les services d'ImmoSud, je réalise les plans de tests puis je joins les preuves d'administration correspondantes</p>
+        <span class="st">dossier — épreuve e6 · 51 pages</span>
       </button>
       <button class="card dcard rv d1" data-doc="assets/pdf/pfsense.pdf" data-kind="pdf" data-title="Procédure pfSense — installation et configuration du pare-feu">
         <span class="spec"><span class="sref">E6·03</span><span class="scat">pare-feu · 12 p.</span></span>
@@ -743,6 +950,6 @@
   <p class="pz-hint">cliquer n'importe où pour fermer · molette pour défiler</p>
 </div>
 
-<script src="main.js?v=80"></script>
+<script src="main.js?v=86"></script>
 </body>
 </html>
