@@ -196,10 +196,10 @@
       mail: {
         path: paths.client,
         steps: [
-          { node: 0, layer: "couche 3 · adressage IP", title: "vérifier le poste avant le réseau", text: "je contrôle le bail dans la plage 192.168.46.100 à 192.168.46.200, puis la passerelle et le DNS distribués par DHCP, une erreur ici rend inutile le test de la messagerie", command: "ipconfig /all", doc: "assets/pdf/dossier-e6.pdf", page: 17, docLabel: "E6 · DHCP, page 17", docTitle: "Dossier E6 — adressage DHCP à la page 17" },
+          { node: 0, layer: "couche 3 · adressage IP", title: "vérifier le poste avant le réseau", text: "je contrôle le bail dans la plage 192.168.46.100 à 192.168.46.200, puis la passerelle et le DNS distribués par DHCP, une erreur ici rend inutile le test de la messagerie", command: "ipconfig /all", doc: "assets/pdf/dossier-e6.pdf", page: 16, docLabel: "E6 · DHCP, page 16", docTitle: "Dossier E6 — adressage DHCP à la page 16" },
           { node: 1, layer: "couche 2 · commutation", title: "suivre le VLAN jusqu'au trunk", text: "le port P3 rattache le poste au VLAN 46 et le trunk P8 transporte ce VLAN vers pfSense, je vérifie ces deux affectations avant de chercher une panne applicative", command: "Port to VLAN : P3 untagged en VLAN 46 · P8 trunk", doc: "assets/pdf/switch-cisco.pdf", page: 10, docLabel: "Cisco · ports, page 10", docTitle: "Procédure Cisco — affectation du port P3 à la page 10" },
-          { node: 2, layer: "couches 3 et 4 · routage et TCP", title: "contrôler le passage par pfSense", text: "le tableau de filtrage autorise les collaborateurs à joindre les services du VLAN 26, je teste le nom et le port HTTPS pour vérifier à la fois la résolution et la joignabilité", command: "Test-NetConnection SRV-AD1EX -Port 443", doc: "assets/pdf/dossier-e6.pdf", page: 16, docLabel: "E6 · filtrage, page 16", docTitle: "Dossier E6 — règles de filtrage à la page 16" },
-          { node: 5, layer: "couche 7 · messagerie", title: "vérifier le service rendu", text: "le test montre l'envoi depuis la boîte d'un collaborateur puis sa réception dans celle d'Antoine, c'est ce résultat qui valide le flux complet", command: "ouvrir OWA · envoyer un mail à un second collaborateur", doc: "assets/pdf/dossier-e6.pdf", page: 36, docLabel: "E6 · test Exchange, page 36", docTitle: "Dossier E6 — test de messagerie à la page 36" }
+          { node: 2, layer: "couches 3 et 4 · routage et TCP", title: "contrôler le passage par pfSense", text: "le tableau de filtrage autorise les collaborateurs à joindre les services du VLAN 26, je teste le nom et le port HTTPS pour vérifier à la fois la résolution et la joignabilité", command: "Test-NetConnection SRV-AD1EX -Port 443", doc: "assets/pdf/dossier-e6.pdf", page: 15, docLabel: "E6 · filtrage, page 15", docTitle: "Dossier E6 — règles de filtrage à la page 15" },
+          { node: 5, layer: "couche 7 · messagerie", title: "vérifier le service rendu", text: "le test montre l'envoi depuis la boîte d'un collaborateur puis sa réception dans celle d'Antoine, c'est ce résultat qui valide le flux complet", command: "ouvrir OWA · envoyer un mail à un second collaborateur", doc: "assets/pdf/dossier-e6.pdf", page: 35, docLabel: "E6 · test Exchange, page 35", docTitle: "Dossier E6 — test de messagerie à la page 35" }
         ]
       },
       guest: {
@@ -207,14 +207,14 @@
         steps: [
           { node: 0, layer: "couche 3 · réseau invité", title: "vérifier le bail du client", text: "le client doit obtenir une adresse entre 192.168.56.100 et 192.168.56.200 avec la passerelle 192.168.56.254, cette plage appartient au Wi-Fi invité et non au réseau des collaborateurs", command: "ipconfig /all", doc: "assets/pdf/vm-unify.pdf", page: 8, docLabel: "UniFi · DHCP, page 8", docTitle: "Procédure UniFi — DHCP du VLAN 56 à la page 8" },
           { node: 1, layer: "couche 2 · accès Wi-Fi", title: "contrôler l'arrivée sur le commutateur", text: "la borne est raccordée au port P4 en VLAN 56, le contrôleur reste sur le VLAN 26, cette séparation explique pourquoi une règle spécifique est nécessaire pour son adoption", command: "Port to VLAN : P4 untagged en VLAN 56", doc: "assets/pdf/switch-cisco.pdf", page: 11, docLabel: "Cisco · VLAN 56, page 11", docTitle: "Procédure Cisco — affectation du port P4 à la page 11" },
-          { node: 2, layer: "couches 3 et 4 · filtrage", title: "prouver le blocage vers l'interne", text: "la règle du VLAN 56 refuse les réseaux privés et enregistre les tentatives dans les journaux du pare-feu, l'échec du ping vers 192.168.26.1 devient donc ici le résultat attendu", command: "ping 192.168.26.1 · résultat attendu : bloqué et journalisé", doc: "assets/pdf/dossier-e6.pdf", page: 16, docLabel: "E6 · filtrage invité, page 16", docTitle: "Dossier E6 — blocage du VLAN 56 à la page 16" },
-          { node: 3, path: paths.internet, layer: "couches 3 et 4 · accès web", title: "vérifier que l’accès Internet reste disponible", text: "le blocage des réseaux privés ne doit pas supprimer la navigation invitée, les règles prévues autorisent les ports 80 et 443 vers Internet, je contrôle séparément ce second résultat", command: "Test-NetConnection 1.1.1.1 -Port 443", doc: "assets/pdf/dossier-e6.pdf", page: 16, docLabel: "E6 · règles invités, page 16", docTitle: "Dossier E6 — autorisations Internet du VLAN 56 à la page 16" }
+          { node: 2, layer: "couches 3 et 4 · filtrage", title: "prouver le blocage vers l'interne", text: "la règle du VLAN 56 refuse les réseaux privés et enregistre les tentatives dans les journaux du pare-feu, l'échec du ping vers 192.168.26.1 devient donc ici le résultat attendu", command: "ping 192.168.26.1 · résultat attendu : bloqué et journalisé", doc: "assets/pdf/dossier-e6.pdf", page: 15, docLabel: "E6 · filtrage invité, page 15", docTitle: "Dossier E6 — blocage du VLAN 56 à la page 15" },
+          { node: 3, path: paths.internet, layer: "couches 3 et 4 · accès web", title: "vérifier que l’accès Internet reste disponible", text: "le blocage des réseaux privés ne doit pas supprimer la navigation invitée, les règles prévues autorisent les ports 80 et 443 vers Internet, je contrôle séparément ce second résultat", command: "Test-NetConnection 1.1.1.1 -Port 443", doc: "assets/pdf/dossier-e6.pdf", page: 15, docLabel: "E6 · règles invités, page 15", docTitle: "Dossier E6 — autorisations Internet du VLAN 56 à la page 15" }
         ]
       },
       dns: {
         path: paths.client,
         steps: [
-          { node: 0, layer: "couche 3 · configuration du client", title: "relever le DNS réellement utilisé", text: "je vérifie que le poste interroge bien 192.168.26.1, une ancienne adresse ou une configuration manuelle peut suffire à expliquer la panne sans toucher au serveur", command: "ipconfig /all", doc: "assets/pdf/dossier-e6.pdf", page: 17, docLabel: "E6 · DHCP et DNS, page 17", docTitle: "Dossier E6 — distribution des adresses à la page 17" },
+          { node: 0, layer: "couche 3 · configuration du client", title: "relever le DNS réellement utilisé", text: "je vérifie que le poste interroge bien 192.168.26.1, une ancienne adresse ou une configuration manuelle peut suffire à expliquer la panne sans toucher au serveur", command: "ipconfig /all", doc: "assets/pdf/dossier-e6.pdf", page: 16, docLabel: "E6 · DHCP et DNS, page 16", docTitle: "Dossier E6 — distribution des adresses à la page 16" },
           { node: 5, layer: "couche 3 · joignabilité", title: "tester l'adresse sans utiliser de nom", text: "si l'adresse répond, le réseau et le routage fonctionnent et je concentre le diagnostic sur le DNS, si elle échoue je reprends d'abord le VLAN, la passerelle et le filtrage", command: "ping 192.168.26.1", doc: "assets/pdf/vm-ad1.pdf", page: 8, docLabel: "AD1 · adressage, page 8", docTitle: "Procédure AD1 — configuration IP à la page 8" },
           { node: 5, layer: "couche 7 · service DNS", title: "interroger directement le serveur", text: "cette requête force l'adresse du serveur DNS, une absence de réponse m'oriente vers le service ou la machine AD1, une réponse correcte prouve que la zone peut résoudre le domaine", command: "nslookup immosud.local 192.168.26.1", doc: "assets/pdf/vm-ad1.pdf", page: 17, docLabel: "AD1 · zone DNS, page 17", docTitle: "Procédure AD1 — zone DNS à la page 17" },
           { node: 0, layer: "couche 7 · diagnostic croisé", title: "comparer avec la configuration normale", text: "si cette requête échoue alors que l'interrogation directe répond, je corrige l'adresse DNS du client, si les deux échouent je poursuis sur AD1 sans accuser le poste par habitude", command: "nslookup SRV-AD1EX", doc: "assets/pdf/vm-ad1.pdf", page: 17, docLabel: "AD1 · DNS, page 17", docTitle: "Procédure AD1 — vérification du DNS à la page 17" }
@@ -369,6 +369,16 @@
   if (modal) {
     const mTitle = document.getElementById("dmTitle");
     const mDl = document.getElementById("dmDl");
+    mDl.addEventListener("click", (e) => {
+      if (window.self === window.top) return;
+      const url = new URL(mDl.getAttribute("href"), location.href);
+      if (!url.pathname.toLowerCase().endsWith(".pdf")) return;
+      e.preventDefault();
+      window.parent.postMessage(
+        { type: "portfolio-download", url: url.href },
+        "https://solerantoineifc2027.wixstudio.com"
+      );
+    });
     const mReader = document.getElementById("dmReader");
     const mPages = document.getElementById("dmPages");
     const mStage = document.getElementById("dmStage");
@@ -403,7 +413,7 @@
 
     const getManifest = () => {
       if (!manifestP) {
-        manifestP = fetch("assets/pages/pages.json?v=20261217", { cache: "no-cache" })
+        manifestP = fetch("assets/pages/pages.json?v=20261218-2", { cache: "no-cache" })
           .then((r) => { if (!r.ok) throw new Error("manifest"); return r.json(); })
           .catch(() => ({}));
       }
@@ -483,9 +493,9 @@
       const slug = src.split("/").pop().replace(/\.pdf$/i, "");
       const mediaVersion = slug === "openvpn"
         ? "?v=20261202"
-        : ["dossier-e5", "tcs"].includes(slug)
-          ? "?v=20261217"
-          : slug === "dossier-e6" ? "?v=20261130" : "";
+        : ["dossier-e6", "nouveau gpo"].includes(slug)
+          ? "?v=20261218-2"
+          : ["dossier-e5", "tcs"].includes(slug) ? "?v=20261218" : "";
       const token = ++loadToken;
       disconnectPageObservers();
       reader = { slug: "", total: 0, page: 1 };
@@ -746,30 +756,51 @@
     });
     mPageInput.addEventListener("change", () => showPage(Number(mPageInput.value)));
 
-    /* bouton grand écran : plein écran natif si possible, sinon agrandissement CSS (iframes, iOS) */
+    /* bouton grand écran : le curseur et le zoom doivent entrer dans le cadre natif */
     const mFs = document.getElementById("dmFs");
+    const pz = document.getElementById("pageZoom");
+    const pzImg = document.getElementById("pzImg");
+    const placeFsExtras = (inside) => {
+      const parent = inside ? dmBox : document.body;
+      if (pz) parent.appendChild(pz);
+      cursorParts.forEach((el) => parent.appendChild(el));
+    };
+    const syncFsButton = () => {
+      if (!mFs) return;
+      const active = modal.classList.contains("dm-full") || document.fullscreenElement === dmBox;
+      mFs.setAttribute("aria-pressed", String(active));
+      mFs.setAttribute("aria-label", active ? "quitter le grand écran" : "afficher en grand écran");
+    };
     const exitFs = () => {
       modal.classList.remove("dm-full");
       if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+      else placeFsExtras(false);
+      syncFsButton();
     };
     if (mFs && dmBox) {
-      mFs.addEventListener("click", () => {
+      mFs.addEventListener("click", async () => {
         if (modal.classList.contains("dm-full") || document.fullscreenElement) {
           exitFs();
           return;
         }
         if (dmBox.requestFullscreen) {
-          dmBox.requestFullscreen().catch(() => modal.classList.add("dm-full"));
+          placeFsExtras(true);
+          try { await dmBox.requestFullscreen(); }
+          catch {
+            placeFsExtras(false);
+            modal.classList.add("dm-full");
+          }
         } else modal.classList.add("dm-full");
+        syncFsButton();
       });
       document.addEventListener("fullscreenchange", () => {
+        placeFsExtras(document.fullscreenElement === dmBox);
         if (!document.fullscreenElement) modal.classList.remove("dm-full");
+        syncFsButton();
       });
     }
 
     /* zoom plein écran sur la page courante */
-    const pz = document.getElementById("pageZoom");
-    const pzImg = document.getElementById("pzImg");
     const closeZoom = () => {
       if (!pz || pz.hidden) return;
       pz.hidden = true;
@@ -836,7 +867,7 @@
         body: `
           <div class="vm-meta">
             <span>type · veille juridique</span>
-            <span>créée · octobre 2024</span>
+            <span>créée · octobre 2026</span>
             <span>statut · suivi régulier</span>
           </div>
           <p class="vm-why"><b>le point de départ</b>, j'ai ouvert cette veille avant la date limite de transposition de la directive (UE) 2022/2555, je suis les organisations concernées, les mesures attendues et le calendrier français, notamment pour les télécommunications</p>
@@ -860,7 +891,7 @@
               <ol class="vm-chrono">
                 <li><b>17 oct. 2024</b>date limite de transposition de la directive par les États membres</li>
                 <li><b>12 mars 2025</b>adoption en première lecture du projet de loi « résilience des infrastructures critiques et renforcement de la cybersécurité » par le Sénat</li>
-                <li><b>10 sept. 2025</b>adoption du texte par la commission spéciale de l'Assemblée nationale</li>
+                <li><b>17 sept. 2025</b>adoption du texte par la commission spéciale de l'Assemblée nationale</li>
                 <li><b>17 mars 2026</b>présentation du Référentiel Cyber France par l'ANSSI comme document de travail non obligatoire par défaut</li>
               </ol>
             </div>
@@ -879,7 +910,7 @@
         body: `
           <div class="vm-meta">
             <span>type · veille technologique</span>
-            <span>créée · septembre 2024</span>
+            <span>créée · octobre 2026</span>
             <span>statut · suivi régulier</span>
           </div>
           <p class="vm-why"><b>le problème étudié</b>, je suis l'authentification multifacteur pour comprendre comment elle limite l'usage d'un mot de passe volé, le MFA combine au moins deux familles de facteurs, la clé PKI utilisée chez Orange me donne un cas concret à relier au Zero Trust</p>
@@ -924,7 +955,7 @@
             <div>
               <p class="k2">les actions que je mène</p>
               <ul>
-                <li>diagnostiquer les incidents N1–N2 et intervenir sur les clés PKI</li>
+                <li>diagnostiquer les incidents et gérer les clés PKI, la clé USB qui sert à se connecter de façon sécurisée</li>
                 <li>déployer les postes Windows 11 et transférer les données</li>
                 <li>inventorier le matériel et préparer les positions Flex</li>
                 <li>brasser les prises réseau et remplacer les terminaux iSMP</li>
