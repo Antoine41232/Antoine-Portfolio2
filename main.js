@@ -413,7 +413,7 @@
 
     const getManifest = () => {
       if (!manifestP) {
-        manifestP = fetch("assets/pages/pages.json?v=20261218-2", { cache: "no-cache" })
+        manifestP = fetch("assets/pages/pages.json?v=20261218-3", { cache: "no-cache" })
           .then((r) => { if (!r.ok) throw new Error("manifest"); return r.json(); })
           .catch(() => ({}));
       }
@@ -493,9 +493,10 @@
       const slug = src.split("/").pop().replace(/\.pdf$/i, "");
       const mediaVersion = slug === "openvpn"
         ? "?v=20261202"
-        : ["dossier-e6", "nouveau gpo"].includes(slug)
-          ? "?v=20261218-2"
-          : ["dossier-e5", "tcs"].includes(slug) ? "?v=20261218" : "";
+        : ["dossier-e5", "dossier-e6"].includes(slug)
+          ? "?v=20261218-3"
+          : slug === "nouveau gpo" ? "?v=20261218-2"
+            : slug === "tcs" ? "?v=20261218" : "";
       const token = ++loadToken;
       disconnectPageObservers();
       reader = { slug: "", total: 0, page: 1 };
