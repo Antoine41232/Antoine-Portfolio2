@@ -403,7 +403,7 @@
 
     const getManifest = () => {
       if (!manifestP) {
-        manifestP = fetch("assets/pages/pages.json?v=20261130", { cache: "no-cache" })
+        manifestP = fetch("assets/pages/pages.json?v=20261217", { cache: "no-cache" })
           .then((r) => { if (!r.ok) throw new Error("manifest"); return r.json(); })
           .catch(() => ({}));
       }
@@ -481,7 +481,11 @@
 
     const buildPages = async (src, startPage, withMorph) => {
       const slug = src.split("/").pop().replace(/\.pdf$/i, "");
-      const mediaVersion = ["dossier-e6", "tcs"].includes(slug) ? "?v=20261130" : "";
+      const mediaVersion = slug === "openvpn"
+        ? "?v=20261202"
+        : ["dossier-e5", "tcs"].includes(slug)
+          ? "?v=20261217"
+          : slug === "dossier-e6" ? "?v=20261130" : "";
       const token = ++loadToken;
       disconnectPageObservers();
       reader = { slug: "", total: 0, page: 1 };
@@ -715,6 +719,12 @@
       const el = e.target.closest("[data-doc]");
       if (!el) return;
       e.preventDefault();
+      const detailModal = document.getElementById("veilleModal");
+      if (detailModal && !detailModal.hidden) {
+        const closeDetail = detailModal.querySelector(".dm-x[data-vclose]");
+        if (closeDetail) closeDetail.click();
+        else detailModal.hidden = true;
+      }
       open(
         el.getAttribute("data-doc"),
         el.getAttribute("data-kind") || "pdf",
@@ -856,7 +866,7 @@
             </div>
           </div>
           <p class="k2">le lien avec mes interventions</p>
-          <p style="color:var(--ink-2); margin-bottom:4px">dans mon dossier E5, je relie cette veille au remplacement des clés PKI et à la confidentialité des données pendant les migrations de postes, comme ambassadeur digital, je rappelle aussi le verrouillage des sessions, le choix des mots de passe et la vigilance face à l'hameçonnage</p>
+          <p style="color:var(--ink-2); margin-bottom:4px">je relie cette veille au remplacement des clés PKI et à la confidentialité des données pendant les migrations de postes, comme ambassadeur digital, je rappelle aussi le verrouillage des sessions, le choix des mots de passe et la vigilance face à l'hameçonnage</p>
           <p class="k2">sources suivies</p>
           <div class="vm-src">
             <a href="https://www.cyber.gouv.fr/reglementation/cybersecurite-systemes-dinformation/directives-nis-nis2-et-dispositif-saiv/directive-nis-2/" target="_blank" rel="noopener">ANSSI — la directive NIS2 ↗</a>
@@ -888,7 +898,7 @@
               <ol class="vm-chrono">
                 <li><b>clé PKI</b>la clé USB contient le certificat de l'utilisateur et correspond au facteur de possession</li>
                 <li><b>Zero Trust</b>un accès n'est pas considéré comme fiable uniquement parce qu'il vient du réseau interne</li>
-                <li><b>passkeys</b>ces identifiants sans mot de passe utilisent le déverrouillage de l'appareil et sont présentés dans mon dossier E5</li>
+                <li><b>passkeys</b>ces identifiants sans mot de passe utilisent le déverrouillage de l'appareil</li>
               </ol>
             </div>
           </div>
@@ -898,7 +908,7 @@
           <div class="vm-src">
             <a href="https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32022L2555" target="_blank" rel="noopener">EUR-Lex — directive (UE) 2022/2555 ↗</a>
             <a href="https://cert.cyber.gouv.fr/" target="_blank" rel="noopener">CERT-FR ↗</a>
-            <a href="assets/pdf/dossier-e5.pdf#page=19" data-doc="assets/pdf/dossier-e5.pdf" data-kind="pdf" data-page="19" data-title="Dossier E5 — veille technologique">Dossier E5 — veille technologique, page 19 ↗</a>
+            <a href="assets/pdf/dossier-e5.pdf#page=6" data-doc="assets/pdf/dossier-e5.pdf" data-kind="pdf" data-page="6" data-title="Dossier E5 — clés PKI">Dossier E5 — clés PKI, page 6 ↗</a>
           </div>`
       },
       orange: {

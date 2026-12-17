@@ -203,7 +203,6 @@ html[data-theme="dark"] .icon-sun{display:none}
   font-family:var(--mono); font-size:10.5px; line-height:1.5; letter-spacing:.1em;
   text-transform:uppercase; color:var(--ink-2);
 }
-.hero-status i{width:7px; height:7px; flex:none; border-radius:50%; background:var(--ok); box-shadow:0 0 0 4px var(--ok-soft)}
 .hero-status b{font-weight:500; color:var(--ink)}
 .hero-status .hs-sep{color:var(--gold-text)}
 .hero .kicker{
@@ -1187,7 +1186,7 @@ body.dm-open{overflow:hidden}
   }
   .hero-meta{margin-bottom:40px; font-size:9.5px}
   .hero-meta .hm-mid{display:none}
-  .hero-meta .hm-geo{display:none}
+  .hero-meta .hm-geo{display:inline}
   .hero-cols{grid-template-columns:1fr; gap:46px}
   .hero-fig{max-width:360px}
   .fig-frame{padding:56px 20px}
@@ -1289,7 +1288,9 @@ body.dm-open{overflow:hidden}
   .hbar .btn{display:none}
   .hero-status{gap:7px; margin-bottom:21px; font-size:9.5px; letter-spacing:.07em}
   .hero-status .hs-sep{display:none}
-  .hero-status span:last-child{flex-basis:100%; padding-left:14px}
+  .hero-status span:last-child{flex-basis:100%; padding-left:0}
+  .hero-meta{flex-wrap:wrap; row-gap:6px}
+  .hero-meta .hm-place{flex-basis:100%}
   .infra-guide{margin:28px 0 54px; padding-top:30px}
   .infra-intro{margin-bottom:22px}
   .infra-intro>p:last-child{font-size:15px}
